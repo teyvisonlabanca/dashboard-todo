@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1 class="app-title">To-Do List</h1>
+      <p class="app-subtitle">Organize suas atividades diárias</p>
+    </header>
+
+    <section class="task-form-section" aria-label="Adicionar nova tarefa">
+      <form id="task-form" class="task-form" novalidate>
+        <label for="task-input" class="visually-hidden">Nova tarefa</label>
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="Digite uma nova tarefa..."
+          maxlength="200"
+          autocomplete="off"
+        >
+        <button type="submit" class="btn btn-primary">Adicionar</button>
+      </form>
+      <p id="form-feedback" class="form-feedback" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="task-controls" aria-label="Filtros e resumo de tarefas">
+      <p id="pending-counter" class="pending-counter" aria-live="polite">
+        0 tarefas pendentes
+      </p>
+
+      <nav class="filter-group" aria-label="Filtrar tarefas">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+          Todas
+        </button>
+        <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">
+          Pendentes
+        </button>
+        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">
+          Concluídas
+        </button>
+      </nav>
+    </section>
+
+    <section class="task-list-section" aria-label="Lista de tarefas">
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-message" class="empty-message" hidden></p>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+    <div class="dialog-content">
+      <h2 id="dialog-title" class="dialog-title">Excluir tarefa</h2>
+      <p id="dialog-message" class="dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-delete-btn" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="confirm-delete-btn" class="btn btn-danger">Excluir</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
